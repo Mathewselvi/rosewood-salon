@@ -1,6 +1,16 @@
 ROSEWOOD BEAUTY STUDIO - HOW TO START IT AND OPEN THE ADMIN PANEL
 =================================================================
 
+EASIEST WAY: USE THE ONLINE WEBSITE (nothing to install)
+   Open  https://rosewood-salon.vercel.app  in any browser.
+   Admin panel: click "Login" and use
+         Email:      admin@rosewood.com
+         Password:   admin123
+   Everything you add online (bookings, accounts, services) is saved
+   and stays there, also after you log out.
+
+The steps below are only needed to run the project on your own computer.
+
 No experience needed. You will start two small programs, then open
 the website in your browser. The first time takes about 10 minutes.
 After that it takes about 1 minute.

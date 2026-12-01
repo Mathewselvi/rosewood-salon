@@ -2,6 +2,8 @@
 
 A React + JSON Server web app for booking appointments at a ladies beauty parlour in Kakkanad, Kochi.
 
+**Live site:** https://rosewood-salon.vercel.app (admin: `admin@rosewood.com` / `admin123`)
+
 Customers can browse salon services, filter and search them, pick a stylist, choose a date and a free time slot, apply a coupon and book. The app blocks any time slot that overlaps another booking of the same stylist. Customers can track the booking status, cancel upcoming appointments and print them. The admin can confirm, complete or cancel bookings, see dashboard stats, and add, edit or delete services.
 
 ## Project topics covered
