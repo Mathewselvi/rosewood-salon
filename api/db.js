@@ -10,6 +10,8 @@
 //   PUT    /api/services/1          PATCH /api/bookings/1
 //   DELETE /api/services/1
 // vercel.json sends every /api/... request here as ?_path=services/1
+// (it uses "(.*)" and "$1", because a named ":path*" makes Vercel add an
+// extra ?path=... to the URL, which would be read as a filter)
 //
 // No npm packages: Redis is called with fetch() through its REST API.
 // =====================================================================
@@ -78,7 +80,8 @@ module.exports = async (req, res) => {
       case "GET": {
         if (id) return index === -1 ? send(res, 404, {}) : send(res, 200, hidePassword(name, list[index]));
         // ?userId=2&date=2026-12-05 -> keep items where every field matches (compared as text, like JSON Server)
-        const filters = [...url.searchParams.entries()];
+        // words starting with _ are settings, not filters (same rule as JSON Server)
+        const filters = [...url.searchParams.entries()].filter(([key]) => !key.startsWith("_"));
         const result = list.filter((item) => filters.every(([key, value]) => String(item[key]) === value));
         return send(res, 200, result.map((item) => hidePassword(name, item)));
       }

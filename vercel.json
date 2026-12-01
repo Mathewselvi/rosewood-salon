@@ -4,7 +4,7 @@
   "buildCommand": "cd client && npm run build",
   "outputDirectory": "client/dist",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "/api/db?_path=:path*" },
+    { "source": "/api/(.*)", "destination": "/api/db?_path=$1" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
