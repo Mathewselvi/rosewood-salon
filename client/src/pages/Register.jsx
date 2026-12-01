@@ -64,13 +64,15 @@ const Register = () => {
   };
 
   // small helper to avoid repeating the same input markup
-  const field = (name, label, type = "text") => (
+  // autoComplete tells the browser what each box is, so it saves the EMAIL (not the phone) as the login name
+  const field = (name, label, type = "text", autoComplete = "off") => (
     <div className="mb-3">
       <label htmlFor={name} className="form-label small fw-semibold">{label}</label>
       <input
         id={name}
         type={type}
         name={name}
+        autoComplete={autoComplete}
         className={`form-control ${errors[name] ? "is-invalid" : ""}`}
         value={form[name]}
         onChange={handleChange}
@@ -88,12 +90,12 @@ const Register = () => {
             <p className="small text-body-secondary">It takes less than a minute.</p>
 
             <form onSubmit={handleSubmit} noValidate>
-              {field("name", "Full name")}
-              {field("email", "Email", "email")}
-              {field("phone", "Mobile number", "tel")}
+              {field("name", "Full name", "text", "name")}
+              {field("email", "Email", "email", "username")}
+              {field("phone", "Mobile number", "tel", "tel")}
               <div className="row g-2">
-                <div className="col-sm-6">{field("password", "Password", "password")}</div>
-                <div className="col-sm-6">{field("confirm", "Confirm password", "password")}</div>
+                <div className="col-sm-6">{field("password", "Password", "password", "new-password")}</div>
+                <div className="col-sm-6">{field("confirm", "Confirm password", "password", "new-password")}</div>
               </div>
 
               {serverError && <div className="alert alert-danger py-2 small">{serverError}</div>}

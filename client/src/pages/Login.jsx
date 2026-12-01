@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { loginUser } from "../services/apiService";
+import { getUserByEmail, loginUser } from "../services/apiService";
 import { useAuth } from "../context/AuthContext";
 
 const Login = () => {
@@ -31,10 +31,17 @@ const Login = () => {
     }
     setLoading(true);
     try {
-      const users = await loginUser(form.email.trim().toLowerCase(), form.password);
+      const email = form.email.trim().toLowerCase();
+      const users = await loginUser(email, form.password);
       const found = users[0]; // empty list = wrong email or password
       if (!found) {
-        setError("Wrong email or password");
+        // tell the user which part is wrong, so they know what to fix
+        const sameEmail = await getUserByEmail(email);
+        setError(
+          sameEmail.length === 0
+            ? "No account found with this email. Check the spelling, or create an account first."
+            : "Wrong password. Please try again."
+        );
         return;
       }
       login(found);
@@ -57,11 +64,12 @@ const Login = () => {
             <form onSubmit={handleSubmit} noValidate>
               <div className="mb-3">
                 <label htmlFor="email" className="form-label small fw-semibold">Email</label>
-                <input id="email" type="email" name="email" className="form-control" value={form.email} onChange={handleChange} />
+                {/* autoComplete: tells the browser this is the login email, so it fills the right saved details */}
+                <input id="email" type="email" name="email" autoComplete="username" className="form-control" value={form.email} onChange={handleChange} />
               </div>
               <div className="mb-3">
                 <label htmlFor="password" className="form-label small fw-semibold">Password</label>
-                <input id="password" type="password" name="password" className="form-control" value={form.password} onChange={handleChange} />
+                <input id="password" type="password" name="password" autoComplete="current-password" className="form-control" value={form.password} onChange={handleChange} />
               </div>
 
               {error && <div className="alert alert-danger py-2 small">{error}</div>}
