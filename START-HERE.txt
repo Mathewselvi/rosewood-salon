@@ -115,6 +115,17 @@ PART 4 - STOP IT
 
 IF SOMETHING GOES WRONG
 -----------------------
+Login says "No account found with this email"
+   The online website and the copy on your own computer have SEPARATE
+   accounts and bookings. An account made on https://rosewood-salon.vercel.app
+   does not exist on http://localhost:5173, and the other way round.
+   Log in on the same one where you registered, or register again there.
+
+Login says "Wrong password"
+   The email is right but the password is not. Passwords care about
+   capital letters. If your browser filled the boxes in by itself,
+   clear them and type the email and password again.
+
 "npm is not recognized" or "command not found: npm"
    Node.js is not installed yet, or the window was opened before you
    installed it. Do step 1, close the black window and open a new one.
