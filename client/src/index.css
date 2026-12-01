@@ -1,0 +1,1025 @@
+/* =====================================================================
+   Rosewood Beauty Studio - main stylesheet
+   Look: "Kasavu" - the colours of a Kerala kasavu saree (cream body,
+   gold zari border) with a deep leaf green for buttons and links.
+   Bootstrap gives the grid, spacing and forms. This file gives the look.
+   ===================================================================== */
+
+/* ---------- 1. CSS variables: light mode ---------- */
+/* CSS variables: every colour is kept here, so dark mode only swaps values */
+:root,
+[data-bs-theme="light"] {
+  /* Colors: hex */
+  --page: #ffffff;
+  --band: #f8f2e2; /* kasavu cream for highlighted sections */
+  --ink: #26231d; /* main text */
+  --muted: #6a6256; /* small text */
+  --main: #1f5a3d; /* leaf green buttons */
+  --main-dark: #17452f; /* button hover */
+  --main-text: #1f5a3d; /* links and prices */
+  --link-hover: #17452f;
+  --on-main: #ffffff; /* text on green */
+  --gold: #aa7f24; /* zari gold, only for lines and borders */
+  --gold-text: #8a6419; /* small gold labels */
+  --gold-tint: #f3e7c9; /* coupon background */
+  --strip-bg: #1f5a3d; /* top info bar */
+  --strip-text: #f8f2e2;
+  --footer-bg: #17452f;
+  --footer-text: #e9e2cf;
+  --footer-muted: #b9c7bb;
+  --footer-link: #e3c27a;
+
+  /* Colors: hsl */
+  --line: hsl(43, 37%, 85%); /* thin borders */
+  --star-empty: hsl(43, 18%, 78%);
+
+  /* Colors: rgba (see-through) */
+  --shadow: rgba(38, 35, 29, 0.12);
+  --focus-ring: rgba(31, 90, 61, 0.25);
+
+  /* Fonts */
+  --font-head: "Marcellus", Georgia, "Times New Roman", serif;
+  --font-body: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Bootstrap reads its own variables, so we point them at our colours */
+  --bs-body-bg: #ffffff;
+  --bs-body-color: #26231d;
+  --bs-body-font-family: var(--font-body);
+  --bs-secondary-color: #6a6256;
+  --bs-border-color: #e7dfcc;
+  --bs-secondary-bg: #f8f2e2;
+  --bs-tertiary-bg: #fbf8f0;
+  --bs-border-radius: 0.3rem;
+  --bs-border-radius-sm: 0.2rem;
+  --bs-border-radius-lg: 0.4rem;
+}
+
+/* ---------- 2. CSS variables: dark mode ---------- */
+/* Attribute selector: ThemeContext puts data-bs-theme="dark" on <html> */
+[data-bs-theme="dark"] {
+  --page: #121814;
+  --band: #1a231e;
+  --ink: #ece6d8;
+  --muted: #a8a291;
+  --main: #2d7651;
+  --main-dark: #24613f;
+  --main-text: #8ccba6;
+  --link-hover: #b5e0c6;
+  --on-main: #ffffff;
+  --gold: #d4af5a;
+  --gold-text: #d4af5a;
+  --gold-tint: #262a1c;
+  --strip-bg: #17452f;
+  --strip-text: #f3ecda;
+  --footer-bg: #0d120f;
+  --footer-text: #e2dccd;
+  --footer-muted: #a8a291;
+  --footer-link: #d4af5a;
+  --line: hsl(144, 10%, 19%);
+  --star-empty: hsl(144, 6%, 32%);
+  --shadow: rgba(0, 0, 0, 0.45);
+  --focus-ring: rgba(140, 203, 166, 0.3);
+
+  --bs-body-bg: #121814;
+  --bs-body-color: #ece6d8;
+  --bs-secondary-color: #a8a291;
+  --bs-border-color: #2c3630;
+  --bs-secondary-bg: #1a231e;
+  --bs-tertiary-bg: #161e19;
+}
+
+/* ---------- 3. Base ---------- */
+body {
+  background-color: var(--page);
+  color: var(--ink);
+}
+
+/* Selectors (grouping): one rule for all the big headings */
+h1,
+h2,
+h3,
+.h1,
+.h2,
+.h3 {
+  font-family: var(--font-head);
+  font-weight: 400; /* Marcellus has only one weight */
+  font-synthesis: none; /* stop the browser making a fake bold version */
+  letter-spacing: 0.01em;
+}
+
+a {
+  color: var(--main-text);
+}
+
+/* Pseudo-class :hover */
+a:hover {
+  color: var(--link-hover);
+}
+
+/* Pseudo-class :focus - a green ring instead of Bootstrap's blue */
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--main);
+  box-shadow: 0 0 0 0.2rem var(--focus-ring);
+}
+
+/* Pseudo-class :checked - switches and checkboxes turn green */
+.form-check-input:checked {
+  background-color: var(--main);
+  border-color: var(--main);
+}
+
+.section-title {
+  font-size: 2rem;
+  margin-bottom: 0.4rem;
+}
+
+.section-sub {
+  color: var(--muted);
+  max-width: 40rem;
+  margin-bottom: 1.75rem;
+}
+
+.band {
+  background-color: var(--band);
+}
+
+/* .text-rose is the old name, removed when every page is redone */
+.text-main,
+.text-rose {
+  color: var(--main-text) !important;
+}
+
+.loader-spin {
+  color: var(--main);
+}
+
+.star {
+  color: var(--star-empty);
+}
+
+.star.filled {
+  color: var(--gold);
+}
+
+/* ---------- 4. Buttons ---------- */
+/* CSS variables: Bootstrap's .btn reads these, so one block styles every state
+   (normal, hover, pressed, disabled). .btn-rose is the old name. */
+.btn-main,
+.btn-rose {
+  --bs-btn-color: var(--on-main);
+  --bs-btn-bg: var(--main);
+  --bs-btn-border-color: var(--main);
+  --bs-btn-hover-color: var(--on-main);
+  --bs-btn-hover-bg: var(--main-dark);
+  --bs-btn-hover-border-color: var(--main-dark);
+  --bs-btn-active-color: var(--on-main);
+  --bs-btn-active-bg: var(--main-dark);
+  --bs-btn-active-border-color: var(--main-dark);
+  --bs-btn-disabled-color: var(--on-main);
+  --bs-btn-disabled-bg: var(--main);
+  --bs-btn-disabled-border-color: var(--main);
+  --bs-btn-focus-shadow-rgb: 31, 90, 61;
+}
+
+/* Outline button: green border, fills green on hover */
+.btn-outline-main {
+  --bs-btn-color: var(--main-text);
+  --bs-btn-border-color: var(--main-text);
+  --bs-btn-hover-color: var(--on-main);
+  --bs-btn-hover-bg: var(--main);
+  --bs-btn-hover-border-color: var(--main);
+  --bs-btn-active-color: var(--on-main);
+  --bs-btn-active-bg: var(--main-dark);
+  --bs-btn-active-border-color: var(--main-dark);
+  --bs-btn-focus-shadow-rgb: 31, 90, 61;
+}
+
+/* Small grey button for the dark / light switch */
+.btn-theme {
+  --bs-btn-color: var(--muted);
+  --bs-btn-border-color: var(--line);
+  --bs-btn-hover-color: var(--ink);
+  --bs-btn-hover-border-color: var(--gold);
+  --bs-btn-active-color: var(--ink);
+  --bs-btn-active-border-color: var(--gold);
+  font-size: 0.8rem;
+}
+
+/* ---------- 5. Top bar + navbar ---------- */
+.topbar {
+  background-color: var(--strip-bg);
+  color: var(--strip-text);
+  font-size: 0.8rem;
+}
+
+/* Flexbox: opening hours on the left, phone number on the right */
+.topbar .container {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+}
+
+.topbar p {
+  margin: 0;
+}
+
+/* Combinator (+ adjacent sibling): a divider before every item except the first */
+.topbar-info span + span {
+  border-left: 1px solid rgba(248, 242, 226, 0.45);
+  margin-left: 0.75rem;
+  padding-left: 0.75rem;
+}
+
+.site-nav {
+  background-color: var(--page);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Flexbox (column): a small line of text under the brand name */
+.site-nav .brand {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-head);
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--main-text);
+}
+
+.site-nav .brand small {
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.3rem;
+}
+
+.site-nav .nav-link {
+  color: var(--ink);
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s; /* Transition: smooth colour change */
+}
+
+.site-nav .nav-link:hover {
+  color: var(--main-text);
+}
+
+/* NavLink adds the class "active" to the link of the page that is open */
+.site-nav .nav-link.active {
+  color: var(--main-text);
+  border-bottom-color: var(--gold);
+}
+
+.nav-hello {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* The menu when it is opened on a phone */
+.site-nav .navbar-collapse.show {
+  border-top: 1px solid var(--line);
+  margin-top: 0.75rem;
+  padding: 0.5rem 0 1rem;
+}
+
+/* ---------- 6. Footer ---------- */
+/* Box model: a double gold border on top, like the edge of a kasavu saree */
+.site-footer {
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  border-top: 4px double var(--gold);
+}
+
+/* Grid: three columns sized with fr units */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1.3fr 1fr;
+  gap: 2rem;
+}
+
+.footer-brand {
+  font-family: var(--font-head);
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.footer-text {
+  color: var(--footer-text);
+  font-size: 0.9rem;
+  font-style: normal; /* <address> is italic by default */
+}
+
+.footer-label {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--footer-muted);
+  margin-bottom: 0.75rem;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.footer-links li {
+  margin-bottom: 0.4rem;
+}
+
+/* Combinator (descendant): only links inside the footer */
+.site-footer a {
+  color: var(--footer-link);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--footer-text);
+  text-decoration: underline;
+}
+
+.footer-copy {
+  border-top: 1px solid rgba(233, 226, 207, 0.2);
+  margin: 2.5rem 0 0;
+  padding-top: 1.25rem;
+  font-size: 0.8rem;
+  color: var(--footer-muted);
+}
+
+/* ---------- 7. Home page ---------- */
+
+/* Hero: cream band that ends in a double gold line */
+.hero {
+  background-color: var(--band);
+  border-bottom: 4px double var(--gold);
+  padding: 4.5rem 0 5rem;
+}
+
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+  margin-bottom: 0.9rem;
+}
+
+.hero-title {
+  font-size: 3.1rem;
+  line-height: 1.12;
+  margin-bottom: 1.1rem;
+}
+
+.hero-text {
+  font-size: 1.1rem;
+  color: var(--muted);
+  max-width: 34rem;
+}
+
+/* Flexbox: three short facts in one row */
+.hero-facts {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0;
+  padding: 0;
+  margin: 2.25rem 0 0;
+  font-size: 0.9rem;
+}
+
+.hero-facts li {
+  padding: 0 1rem;
+  border-left: 1px solid var(--gold);
+}
+
+/* Pseudo-class :first-child - no line before the first fact */
+.hero-facts li:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+/* Box model + box-shadow: a visiting card with a solid offset shadow */
+.visit-card {
+  background-color: var(--page);
+  border: 4px double var(--gold);
+  padding: 1.75rem;
+  box-shadow: 0.6rem 0.6rem 0 var(--gold-tint);
+}
+
+.visit-label,
+.package-when {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+  margin-bottom: 0.4rem;
+}
+
+.visit-name {
+  font-size: 1.6rem;
+  color: var(--main-text);
+}
+
+.visit-address {
+  color: var(--muted);
+}
+
+.visit-list {
+  margin-bottom: 1.1rem;
+}
+
+/* Grid: label column and value column */
+.visit-list div {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.visit-list dt {
+  font-weight: 600;
+}
+
+.visit-list dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+.visit-link {
+  font-weight: 600;
+}
+
+/* Offers strip */
+.offers {
+  border-bottom: 1px solid var(--line);
+  padding: 1.75rem 0;
+}
+
+/* Flexbox: title on the left, coupons on the right (wraps on small screens) */
+.offers-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.offers-title {
+  font-size: 1.6rem;
+  margin-bottom: 0.2rem;
+}
+
+.offers-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.coupon-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Box model: a dashed border makes it look like a cut-out coupon */
+.coupon {
+  display: flex;
+  flex-direction: column;
+  min-width: 11rem;
+  padding: 0.6rem 1.1rem;
+  background-color: var(--gold-tint);
+  border: 2px dashed var(--gold);
+}
+
+.coupon-code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.coupon-off {
+  font-size: 0.85rem;
+}
+
+/* Price list, like the rate card on a parlour wall */
+/* Grid: two columns of prices on big screens */
+.rate-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 3rem;
+}
+
+/* Flexbox: name ....... price */
+.rate-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.5rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  transition: padding-left 0.2s, color 0.2s;
+}
+
+.rate-row:hover {
+  color: var(--main-text);
+  padding-left: 0.5rem;
+}
+
+.rate-name {
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+}
+
+/* An empty span that grows (flex: 1) and shows a dotted line */
+.rate-dots {
+  flex: 1;
+  min-width: 2rem;
+  border-bottom: 2px dotted var(--gold);
+}
+
+.rate-price {
+  font-weight: 600;
+  color: var(--main-text);
+}
+
+.rate-count {
+  flex-basis: 100%;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* Flexbox: title on the left, "See all" link on the right */
+.section-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.more-link {
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold);
+}
+
+/* Gallery */
+/* Grid: four photos in a row (two on tablets and phones, see media queries) */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+/* Box model: white frame (padding + border) around each photo */
+.gallery-item {
+  margin: 0;
+  padding: 0.5rem;
+  background-color: var(--page);
+  border: 1px solid var(--line);
+  transition: border-color 0.25s;
+}
+
+.gallery-item:hover {
+  border-color: var(--gold);
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: 12rem;
+  object-fit: cover;
+}
+
+.gallery-item figcaption {
+  padding-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Bridal packages */
+/* Box model: card with a double gold line on top */
+.package {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  background-color: var(--page);
+  border: 1px solid var(--line);
+  border-top: 4px double var(--gold);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.package:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.75rem 1.5rem var(--shadow);
+}
+
+.package-name {
+  font-size: 1.5rem;
+}
+
+.package-list {
+  list-style: square;
+  padding-left: 1.1rem;
+  margin: 0.5rem 0 1.25rem;
+  color: var(--muted);
+}
+
+/* margin-top: auto pushes the link to the bottom of the flex column */
+.package-link {
+  margin-top: auto;
+  font-weight: 600;
+}
+
+/* How booking works */
+/* Grid: three steps side by side */
+.steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0;
+  margin: 2.5rem 0 0;
+}
+
+/* Position: the step is "relative" so its number can be placed on the gold line */
+.step {
+  position: relative;
+  border-top: 2px solid var(--gold);
+  padding: 2rem 2rem 0 0;
+}
+
+.step-no {
+  position: absolute;
+  top: -1.2rem;
+  left: 0;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  border: 3px solid var(--band); /* same colour as the section, so it cuts the line */
+  background-color: var(--main);
+  color: var(--on-main);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-title {
+  font-size: 1.25rem;
+}
+
+.step p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.steps-note {
+  font-weight: 600;
+  margin: 2rem 0 0;
+}
+
+/* Team */
+.team-card {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: var(--page);
+  border: 1px solid var(--line);
+}
+
+.avatar {
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background-color: var(--band);
+  color: var(--main-text);
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.team-name {
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.team-role {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.team-skills {
+  font-size: 0.8rem;
+  color: var(--gold-text);
+  margin: 0.2rem 0 0;
+}
+
+/* ---------- 8. Services page (old layout, redone in the next step) ---------- */
+.filter-panel {
+  background-color: var(--page);
+  border: 1px solid var(--line);
+}
+
+/* accent-color: paints the browser's own price slider in our green
+   (Bootstrap's .form-range hard-codes blue, so we use the plain slider) */
+.price-range {
+  width: 100%;
+  accent-color: var(--main);
+}
+
+/* ---------- 9. Service details + booking form (old layout, redone later) ---------- */
+.detail-img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  border-radius: var(--bs-border-radius);
+}
+
+.include-pill {
+  background-color: var(--gold-tint);
+  color: var(--ink);
+  font-weight: 500;
+  padding: 7px 12px;
+}
+
+.booking-card {
+  box-shadow: 0 6px 20px var(--shadow);
+  position: sticky;
+  top: 80px;
+}
+
+/* Grid: time slots in 4 columns */
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.slot-btn {
+  border: 1px solid var(--line);
+  background-color: var(--page);
+  color: inherit;
+  border-radius: var(--bs-border-radius-sm);
+  padding: 6px 4px;
+  font-size: 0.8rem;
+}
+
+.slot-btn:hover:not(:disabled) {
+  border-color: var(--main);
+}
+
+.slot-btn.active {
+  background-color: var(--main);
+  border-color: var(--main);
+  color: var(--on-main);
+}
+
+.slot-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.slot-btn.booked {
+  text-decoration: line-through;
+}
+
+.price-summary {
+  background-color: var(--band);
+  border-radius: var(--bs-border-radius);
+  padding: 12px 14px;
+}
+
+.review-item {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+
+/* ---------- 10. My appointments (old layout, redone later) ---------- */
+.nav-pills .nav-link.active {
+  background-color: var(--main);
+}
+
+.nav-pills .nav-link,
+.nav-tabs .nav-link {
+  color: inherit;
+}
+
+.status-track {
+  display: flex;
+  gap: 6px;
+}
+
+.status-track span {
+  flex: 1;
+  text-align: center;
+  font-size: 0.7rem;
+  padding: 4px 0;
+  border-radius: 20px;
+  background-color: var(--bs-secondary-bg);
+  color: var(--muted);
+}
+
+.status-track span.done {
+  background-color: var(--main);
+  color: var(--on-main);
+}
+
+/* ---------- 11. Login / Register (old layout, redone later) ---------- */
+.auth-card {
+  box-shadow: 0 6px 20px var(--shadow);
+}
+
+/* ---------- 12. Admin (old layout, redone later) ---------- */
+.stat-card {
+  border-left: 4px solid var(--main);
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.bar-label {
+  width: 130px;
+  flex-shrink: 0;
+}
+
+.bar-track {
+  flex: 1;
+  height: 10px;
+  background-color: var(--bs-secondary-bg);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background-color: var(--main);
+  border-radius: 10px;
+  transition: width 0.6s ease;
+}
+
+.table-thumb {
+  width: 44px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.status-select {
+  min-width: 120px;
+  border: none;
+  font-weight: 600;
+}
+
+.status-select.bg-success,
+.status-select.bg-primary,
+.status-select.bg-secondary {
+  color: #fff;
+}
+
+/* ---------- 13. @keyframes ---------- */
+/* @keyframes: the hero text slides up once when the page opens */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.7s ease-out;
+}
+
+/* ---------- 14. Media queries ---------- */
+/* Media query 1200px: laptops - a slightly smaller hero heading */
+@media (max-width: 1200px) {
+  .hero-title {
+    font-size: 2.75rem;
+  }
+}
+
+/* Media query 1024px: tablets */
+@media (max-width: 1024px) {
+  .hero {
+    padding: 3.25rem 0 3.75rem;
+  }
+
+  .booking-card {
+    position: static;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Media query 768px: big phones and small tablets */
+@media (max-width: 768px) {
+  .topbar {
+    display: none;
+  }
+
+  .hero-title {
+    font-size: 2.25rem;
+  }
+
+  .rate-card {
+    grid-template-columns: 1fr;
+  }
+
+  /* the steps go one under the other, with the gold line on the left */
+  .steps {
+    grid-template-columns: 1fr;
+    margin-left: 1.2rem;
+  }
+
+  .step {
+    border-top: none;
+    border-left: 2px solid var(--gold);
+    padding: 0 0 2rem 2rem;
+  }
+
+  .step-no {
+    top: 0;
+    left: -1.25rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-img {
+    height: 240px;
+  }
+
+  .bar-label {
+    width: 100px;
+  }
+}
+
+/* Media query 480px: small phones */
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 1.9rem;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+  }
+
+  .hero-facts li {
+    flex-basis: 100%;
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .coupon {
+    flex: 1 1 100%;
+  }
+
+  .gallery-item img {
+    height: 8rem;
+  }
+
+  .slot-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- 15. Print (My Appointments page) ---------- */
+@media print {
+  .topbar,
+  .site-nav,
+  .site-footer,
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "rosewood-salon-server",
+  "version": "1.0.0",
+  "description": "JSON Server backend for Rosewood Beauty Studio",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "npx json-server --watch db.json --port 3000"
+  },
+  "dependencies": {
+    "json-server": "0.17.4"
+  }
+}

@@ -1,0 +1,134 @@
+ROSEWOOD BEAUTY STUDIO - HOW TO START IT AND OPEN THE ADMIN PANEL
+=================================================================
+
+No experience needed. You will start two small programs, then open
+the website in your browser. The first time takes about 10 minutes.
+After that it takes about 1 minute.
+
+
+PART 1 - ONE-TIME SETUP
+-----------------------
+
+Step 1. Install Node.js (the program that runs this project)
+   - Go to  https://nodejs.org
+   - Click the big "LTS" download button.
+   - Open the downloaded file and click Next / Continue until it
+     finishes. Keep all the default options.
+   - Already have Node.js? Open a black window (see step 3), type
+         node -v
+     and press Enter. If the number is lower than 20, install the
+     new LTS version anyway.
+
+Step 2. Unzip the project
+   - Windows: right-click the zip file > "Extract All..." > Extract.
+   - Mac: double-click the zip file.
+   - You now have a folder called "rosewood-salon". Inside it are two
+     folders: "server" and "client".
+   - Always use this extracted folder, never the files inside the zip.
+
+
+PART 2 - START THE PROJECT (do this every time)
+-----------------------------------------------
+
+You need TWO black command windows open at the same time:
+   window 1 runs the server (it keeps the data),
+   window 2 runs the website.
+
+Step 3. Open window 1 in the "server" folder
+   - Windows: open the "server" folder. Click the address bar at the
+     top of the folder window, type   cmd   and press Enter.
+     A black window opens.
+   - Mac: open the Terminal app (press Cmd + Space, type Terminal,
+     press Enter). Type   cd   and a space, then drag the "server"
+     folder into the Terminal window and press Enter.
+
+Step 4. Start the server (in window 1)
+   - First time only, type this and press Enter:
+         npm install
+     Wait until it finishes (1 to 2 minutes, needs internet).
+     Yellow "warn" lines are normal. Only red "ERR!" lines are a problem.
+   - Then type this and press Enter:
+         npm start
+   - You should see:
+         Rosewood Salon JSON Server running on port 3000
+   - Leave this window open. Do not close it.
+
+Step 5. Open window 2 in the "client" folder
+   - Do the same as step 3, but with the "client" folder.
+
+Step 6. Start the website (in window 2)
+   - First time only:
+         npm install
+     and wait until it finishes.
+   - Then:
+         npm run dev
+   - You should see a line like:
+         Local:   http://localhost:5173/
+   - Leave this window open too.
+
+Step 7. Open the website
+   - Open Google Chrome (or any browser) and go to:
+         http://localhost:5173
+
+
+PART 3 - LOG IN TO THE ADMIN PANEL
+----------------------------------
+
+Step 8. Click "Login" at the top right of the website and enter:
+         Email:      admin@rosewood.com
+         Password:   admin123
+   Click the green Login button. The Admin panel opens by itself.
+
+The Admin panel has three tabs:
+   - Dashboard:     total bookings, pending bookings, today's bookings,
+                    money earned and money expected
+   - Appointments:  every booking. Change a booking's status with the
+                    dropdown: Pending, Confirmed, Completed or Cancelled
+   - Services:      add a new service, Edit or Delete a service.
+                    Untick "Taking bookings" to pause a service.
+
+To try the website as a customer, log out and log in with:
+         Email:      user@test.com
+         Password:   user123
+Coupon codes for the booking form: GLOW10, FIRST20, BRIDE15
+
+
+PART 4 - STOP IT
+----------------
+   - Click inside each black window and press  Ctrl + C
+     (on a Mac: Control + C).
+     Windows may ask "Terminate batch job (Y/N)?" - type Y and press Enter.
+   - Next time you do not need "npm install". Just open the two windows
+     (steps 3 and 5) and type  npm start  in window 1 and
+     npm run dev  in window 2, then open http://localhost:5173
+
+
+IF SOMETHING GOES WRONG
+-----------------------
+"npm is not recognized" or "command not found: npm"
+   Node.js is not installed yet, or the window was opened before you
+   installed it. Do step 1, close the black window and open a new one.
+
+"running scripts is disabled on this system" (Windows)
+   You opened PowerShell. Use Command Prompt instead: type  cmd  in the
+   folder's address bar, as in step 3.
+
+The website says "Cannot reach the server. Is JSON Server running?"
+   Window 1 is not running. Do steps 3 and 4 again, then refresh the page.
+
+"Port 3000 is already in use"
+   The server is already running in another window. Use that one, or
+   close the other window and type  npm start  again.
+
+Window 2 shows a different address, like http://localhost:5174/
+   Another copy of the website is already running. Use the address
+   that window 2 shows.
+
+The page is blank or looks old
+   Press F5 (Windows) or Cmd + R (Mac) to refresh the page.
+
+Do not double-click index.html. The website only works through
+"npm run dev" and the http://localhost:5173 address.
+
+Everything you add (bookings, services) is saved in server/db.json.
+Keep a copy of that file if you want to go back to the original demo data.
